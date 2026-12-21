@@ -39,5 +39,14 @@ namespace KolekcjaBindingow
         {
             _listaProduktow.Remove((Produkt)dtgLista.SelectedItem);
         }
+        private void DodajProdukt_Click(object sender, RoutedEventArgs e)
+        {
+            Produkt newprodukt = new Produkt(NewSymbol.Text,
+                NewNazwa.Text,
+                int.Parse(NewIlosc.Text),
+                NewMagazyn.Text
+                );
+            _listaProduktow.Add((Produkt)newprodukt);
+        }
     }
 }
