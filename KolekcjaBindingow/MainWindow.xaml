@@ -13,7 +13,7 @@
             <RowDefinition Height="*"/>
         </Grid.RowDefinitions>
         <Label Content="Lista Produktów" HorizontalContentAlignment="Center" FontSize="24" FontWeight="Bold" Foreground="White" Background="DodgerBlue"/>
-        <DataGrid Grid.Row="1" x:Name="dtgLista" AutoGenerateColumns="False">
+        <DataGrid Grid.Row="1" x:Name="dtgLista" AutoGenerateColumns="False" GridLinesVisibility="None" AlternatingRowBackground="AliceBlue">
             <DataGrid.Columns>
                 <DataGridTextColumn Header="Symbol" Width="*" Binding="{Binding Symbol}"/>
                 <DataGridTextColumn Header="Nazwa" Width="*" Binding="{Binding Nazwa}"/>
