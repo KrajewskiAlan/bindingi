@@ -6,21 +6,38 @@
         xmlns:local="clr-namespace:KolekcjaBindingow"
         mc:Ignorable="d"
         Title="MainWindow" Height="450" Width="800">
+    <Window.Resources>
+        <Style TargetType="DataGridCell" x:Name="MyDatagridRow">
+            <Setter Property="Background" Value="#ffffff"/>
+            <Setter Property="BorderBrush" Value="#E0E0E0"/>
+            <Setter Property="BorderThickness" Value="0,0,0,1"/>
+            <Setter Property="Padding" Value="1,1,1,1"/>
+            <Style.Triggers>
+                <Trigger Property="IsMouseOver" Value="True">
+                    <Setter Property="FontWeight" Value="Bold"/>
+                </Trigger>
+                <Trigger Property="IsSelected" Value="True">
+                    <Setter Property="Background" Value="Bisque"/>
+                </Trigger>
+            </Style.Triggers>
+        </Style>
+    </Window.Resources>
     <Grid>
         <Grid.RowDefinitions>
             <RowDefinition Height="auto"/>
             <RowDefinition Height="*"/>
             <RowDefinition Height="*"/>
         </Grid.RowDefinitions>
-        <Label Content="Lista Produktów" HorizontalContentAlignment="Center" FontSize="24" FontWeight="Bold" Foreground="White" Background="DodgerBlue"/>
+        <Label Content="Lista Produktów" HorizontalContentAlignment="Center" FontSize="24" FontWeight="Bold" Foreground="White" Background="SandyBrown"/>
         <DataGrid Grid.Row="1" x:Name="dtgLista" AutoGenerateColumns="False" GridLinesVisibility="None" AlternatingRowBackground="AliceBlue">
             <DataGrid.Columns>
-                <DataGridTextColumn Header="Symbol" Width="*" Binding="{Binding Symbol}"/>
+                <DataGridTextColumn Header="Symbol" Width="auto" Binding="{Binding Symbol}"/>
                 <DataGridTextColumn Header="Nazwa" Width="*" Binding="{Binding Nazwa}"/>
-                <DataGridTextColumn Header="Ilość" Width="*" Binding="{Binding LiczbaSztuk}"/>
-                <DataGridTextColumn Header="Magazyn" Width="*" Binding="{Binding Magazyn}"/>
+                <DataGridTextColumn Header="Ilość" Width="auto" Binding="{Binding LiczbaSztuk}"/>
+                <DataGridTextColumn Header="Magazyn" Width="auto" Binding="{Binding Magazyn}"/>
             </DataGrid.Columns>
+
         </DataGrid>
-        <Button Content="Usun" Grid.Row="2" Width="120" Height="60" x:Name="UsunProdukt" Click="UsunProdukt_Click"/> 
+        <Button Content="Usun" Grid.Row="2" Width="120" Height="60" x:Name="UsunProdukt" Click="UsunProdukt_Click"/>
     </Grid>
 </Window>
